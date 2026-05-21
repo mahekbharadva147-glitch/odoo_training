@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="library_management_main_menu"
+        name="Library Management"
+        sequence="100"/>
+
+    <menuitem
+        id="library_management_main_menu_dashboard"
+        name="Dashboard"
+        parent="library_management_main_menu"
+        action="open_library_management"
+        sequence="1"/> 
+
+    <menuitem
+        id="library_management_main_menu_dashboard_bookmenu"
+        name="Book Menu"
+        parent="library_management_main_menu"
+        action="action_book_date"
+        sequence="2"/>
+
+    <menuitem
+        id="library_management_main_menu_dashboard_configuration"
+        name="Configuration"
+        parent="library_management_main_menu"
+        sequence="3"/>
+
+    <menuitem
+        id="menu_book_type"
+        name="Book Type"
+        parent="library_management_main_menu_dashboard_configuration"
+        action="action_book_type"
+        sequence="1"/>
+
+    <menuitem
+        id="book"
+        name="Book"
+        parent="library_management_main_menu_dashboard_configuration"
+        action="action_book"
+        sequence="2"/>
+
+    <menuitem
+        id="shielf"
+        name="Shielf"
+        parent="library_management_main_menu_dashboard_configuration"
+        action="action_shielf"
+        sequence="3"/>
+
+
+</odoo>

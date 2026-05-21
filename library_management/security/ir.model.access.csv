@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+library_management.access_library_managment,access_library_managment,library_management.model_library_managment,base.group_user,1,1,1,1
+library_management.access_book_type,access_book_type,library_management.model_book_type,base.group_user,1,1,1,1
+library_management.access_library_book,access_library_book,library_management.model_library_book,base.group_user,1,1,1,1
+library_management.access_book_date,access_book_date,library_management.model_book_date,base.group_user,1,1,1,1
+library_management.access_book,access_book,library_management.model_book,base.group_user,1,1,1,1
+library_management.access_shielf,access_shielf,library_management.model_shielf,base.group_user,1,1,1,1

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="library_management_form_view" model="ir.ui.view">
+        <field name="name">library.management.form.view</field>
+        <field name="model">library.managment</field>
+        <field name="arch" type="xml">
+            <form string="Libray managment">
+                <sheet>
+                    <group>
+                    	<field name="name"/>
+                    	<field name="date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="library_management_list_view" model="ir.ui.view">
+        <field name="name">library.management.list.view</field>
+        <field name="model">library.managment</field>
+        <field name="arch" type="xml">
+            <list string="Libray managment">
+                <field name="name"/>
+                <field name="date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="open_library_management" model="ir.actions.act_window">
+        <field name="name">Library Management</field>
+        <field name="res_model">library.managment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+  
+     <record id="action_book_type" model="ir.actions.act_window">
+            <field name="name">Book Type</field>
+            <field name="res_model">book.type</field>
+            <field name="view_mode">list,form</field>
+     </record>
+
+
+    <record id="action_book" model="ir.actions.act_window">
+            <field name="name">Book</field>
+            <field name="res_model">book</field>
+            <field name="view_mode">list,form</field>
+     </record>
+
+     <record id="action_shielf" model="ir.actions.act_window">
+        <field name="name">Shielf</field>
+        <field name="res_model">shielf</field>
+        <field name="view_mode">list,form</field>
+     </record>
+
+</odoo>

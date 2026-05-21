@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_book_date_list" model="ir.ui.view">
+        <field name="name">book.date.list</field>
+        <field name="model">book.date</field>
+        <field name="arch" type="xml">
+            <list string="Book Date">
+                <field name="book_name"/>
+                <field name="fee"/>
+                <field name="age"/>
+                <field name="book_no"/>
+                <field name="author_email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_book_date_form" model="ir.ui.view">
+        <field name="name">book.date.form</field>
+        <field name="model">book.date</field>
+        <field name="arch" type="xml">
+            <form string="Book Date">
+               
+                <sheet>
+                    <group>
+                        <field name="book_name"/>
+                        <field name="fee"/>
+                        <field name="age"/>
+                        <field name="book_no"/>
+                        <field name="author_email"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_book_date" model="ir.actions.act_window">
+        <field name="name">Book Date</field>
+        <field name="res_model">book.date</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

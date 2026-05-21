@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_book_list" model="ir.ui.view">
+        <field name="name">book.list</field>
+        <field name="model">book</field>
+        <field name="arch" type="xml">
+            <list string="Book">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="serial"/>
+                <field name="text"/>
+                <field name="author_email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_book_form" model="ir.ui.view">
+        <field name="name">book.form</field>
+        <field name="model">book</field>
+        <field name="arch" type="xml">
+            <form string="Book">
+                <header>
+                        <button name="action_unavailable" string="Unavailable" type="object" class="oe_highlight"/>
+                        <button name="%(library_management.open_library_management)d" icon="oi-arrow-right"
+                                            type="action" string="Redirect to LM" class="btn btn-primary"/>
+                        <field name="state" widget="statusbar" statusbar_visible="available,unavailable"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_open_related_taxes"
+                                type="object" icon="fa-bars">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="library_count"/>
+                                </span>
+                                <span class="o_stat_text">
+                                    LM
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="name" widget="Badge"/>
+                        <field name="date"/>
+                        <field name="serial"/>
+                        <field name="text" widget="Badge"/>
+                        <field name="author_email"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_book" model="ir.actions.act_window">
+        <field name="name">Book</field>
+        <field name="res_model">book</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
