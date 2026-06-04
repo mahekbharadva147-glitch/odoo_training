@@ -5,30 +5,28 @@ class Book(models.Model):
     _name = 'book'
     _description = 'Book'
 
-    name = fields.Char(default="mahi")
+    name = fields.Char()
     date = fields.Date(string="Incoming Date")
     serial = fields.Integer()
-    text = fields.Text(default="mahi")
+    text = fields.Text()
     author_email  = fields.Char()
     state = fields.Selection(
         selection=[
-            ('available', 'Available'),
             ('unavailable', 'Unavailable'),
+            ('available', 'Available'),
         ],
         string="State",
         default="unavailable"
     )
     library_count = fields.Integer()
+    book_type_id = fields.Many2one('book.type')
+    booking_date_id = fields.Many2one('booking.data')
+    shielf_ids = fields.Many2many('shielf', "ref_shielf_ids")
 
     def action_unavailable(self):
         self.write({'state': 'unavailable'})
 
-    def action_open_related_taxes(self):
-        return {
-            "type": "ir.actions.act_window",
-            "res_model": "library.managment",
-            "name": _("Library Management"),
-            'view_mode': 'list,form',
-        }
+    def action_available(self):
+        self.write({'state': 'available'})
 
     

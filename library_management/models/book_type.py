@@ -5,7 +5,7 @@ class BookType(models.Model):
     _name = 'book.type'
     _description = 'Book Type'
 
-    name = fields.Char(default="mahi")
+    name = fields.Char(required=True)
     date = fields.Date(string="Incoming Date")
     serial = fields.Integer()
     text = fields.Text(default="mahi")
@@ -29,6 +29,9 @@ class BookType(models.Model):
             "res_model": "library.managment",
             "name": _("Library Management"),
             'view_mode': 'list,form',
+            'context' {
+                'default_field_name': 'value',
+            }
         }
 
     

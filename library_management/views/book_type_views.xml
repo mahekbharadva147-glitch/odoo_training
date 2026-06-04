@@ -35,16 +35,16 @@
                                     <field name="library_count"/>
                                 </span>
                                 <span class="o_stat_text">
-                                    LM
+                                    Mahek
                                 </span>
                             </div>
                         </button>
                     </div>
                     <group>
-                        <field name="name" widget="Badge"/>
+                        <field name="name" widget="Badge" required="0"/>
                         <field name="date"/>
-                        <field name="serial"/>
-                        <field name="text" widget="Badge"/>
+                        <field name="serial" invisible="1"/>
+                        <field name="text" widget="Badge" readonly="0"/>
                         <field name="author_email"/>
                     </group>
                 </sheet>

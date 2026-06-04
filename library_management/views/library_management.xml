@@ -11,6 +11,7 @@
                     	<field name="date"/>
                     </group>
                 </sheet>
+            <chatter/>
             </form>
         </field>
     </record>
@@ -26,29 +27,36 @@
         </field>
     </record>
 
+     <record id="library_management_kanban_view" model="ir.ui.view">
+        <field name="name">library.management.kanban.view</field>
+        <field name="model">library.managment</field>
+        <field name="arch" type="xml">
+            <kanban>
+                    <templates>
+                        <t t-name="card">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="date" class="fw-bold fs-5"/>
+                        </t>
+                    </templates>
+                </kanban>
+        </field>
+    </record>
+
+    <record id="library_management_calendar_view" model="ir.ui.view">
+        <field name="name">library.management.calendar.view</field>
+        <field name="model">library.managment</field>
+        <field name="arch" type="xml">
+            <calendar string="Library Management" date_start="date">
+                <field name="name" class="fw-bold fs-5"/>
+                <field name="date" class="fw-bold fs-5"/>
+            </calendar>
+        </field>
+    </record>
+
     <record id="open_library_management" model="ir.actions.act_window">
         <field name="name">Library Management</field>
         <field name="res_model">library.managment</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form,calendar</field>
     </record>
-  
-     <record id="action_book_type" model="ir.actions.act_window">
-            <field name="name">Book Type</field>
-            <field name="res_model">book.type</field>
-            <field name="view_mode">list,form</field>
-     </record>
-
-
-    <record id="action_book" model="ir.actions.act_window">
-            <field name="name">Book</field>
-            <field name="res_model">book</field>
-            <field name="view_mode">list,form</field>
-     </record>
-
-     <record id="action_shielf" model="ir.actions.act_window">
-        <field name="name">Shielf</field>
-        <field name="res_model">shielf</field>
-        <field name="view_mode">list,form</field>
-     </record>
 
 </odoo>

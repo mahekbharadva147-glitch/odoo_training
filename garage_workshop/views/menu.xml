@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem
+        id="garage_workshop_main_menu"
+        name="Garage Workshop"
+        sequence="100"/>
+
+    <menuitem
+        id="garage_workshop_main_menu_dashboard"
+        name="Dashboard"
+        parent="garage_workshop_main_menu"
+        sequence="1"/> 
+
+
+    <menuitem
+        id="open_jobs"
+        name="Open Jobs"
+        parent="garage_workshop_main_menu_dashboard"
+        action="action_open_jobs"
+        sequence="1"/> 
+
+
+    <menuitem
+        id="in_progress"
+        name="In Progress"
+        parent="garage_workshop_main_menu_dashboard"
+        action="action_in_progress"
+        sequence="2"/>
+
+
+    <menuitem
+        id="ready_for_pickup"
+        name="Ready For Pickup"
+        parent="garage_workshop_main_menu_dashboard"
+        action="action_ready_for_pickup"
+        sequence="3"/> 
+
+
+    <menuitem
+        id="garage_workshop_main_menu_dashboard_repiar_jobs"
+        name="Repair Jobs"
+        parent="garage_workshop_main_menu"
+        action="action_garage_repair_job"
+        sequence="2"/> 
+
+    <menuitem
+        id="garage_workshop_main_menu_dashboard_vehicles"
+        name="Vehicles"
+        parent="garage_workshop_main_menu"
+        action="action_garage_vehicle"
+        sequence="3"/>
+
+    <menuitem
+        id="garage_workshop_main_menu_dashboard_mechanics"
+        name="Mechanics"
+        parent="garage_workshop_main_menu"
+        action="action_garage_mechanic"
+        sequence="4"/>
+     
+     <menuitem
+        id="garage_workshop_main_menu_dashboard_configuration"
+        name="Configuration"
+        parent="garage_workshop_main_menu"
+        sequence="5"/>
+
+     <menuitem
+        id="service_types"
+        name="Service Types"
+        parent="garage_workshop_main_menu_dashboard_configuration"
+        action="action_service_types"
+        sequence="1"/>
+
+    
+</odoo>

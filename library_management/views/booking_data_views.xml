@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_book_data_list" model="ir.ui.view">
+        <field name="name">booking.data.list</field>
+        <field name="model">booking.data</field>
+        <field name="arch" type="xml">
+            <list string="Book Date">
+                <field name="customer_id"/>
+                <field name="fee"/>
+                <field name="age"/>
+                <field name="book_no"/>
+                <field name="customer_email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_book_date_form" model="ir.ui.view">
+        <field name="name">booking.data.form</field>
+        <field name="model">booking.data</field>
+        <field name="arch" type="xml">
+            <form string="Book Date">
+               
+                <sheet>
+                    <group>
+                        <field name="customer_id"/>
+                        <field name="fee"/>
+                        <field name="age"/>
+                        <field name="book_no"/>
+                        <field name="customer_email"/>
+                    </group>
+                <notebook>
+                    <page name="book" string="Books">
+                        <field name="book_ids">
+                            <list string="Payment Methods" editable="bottom">
+                                <field name="name" required='True'/>
+                                <field name="date"/>
+                                <field name="serial"/>
+                                <field name="text"/>
+                                <field name="author_email"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_book_date" model="ir.actions.act_window">
+        <field name="name">Book Date</field>
+        <field name="res_model">booking.data</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

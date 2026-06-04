@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+garage_workshop.access_garage_repair_job,access_garage_repair_job,garage_workshop.model_garage_repair_job,base.group_user,1,1,1,1
+garage_workshop.access_garage_repair_job_line,access_garage_repair_job_line,garage_workshop.model_garage_repair_job_line,base.group_user,1,1,1,1
+garage_workshop.access_garage_mechanic,access_garage_mechanic,garage_workshop.model_garage_mechanic,base.group_user,1,1,1,1
+garage_workshop.access_garage_vehicle,access_garage_vehicle,garage_workshop.model_garage_vehicle,base.group_user,1,1,1,1
+garage_workshop.access_garage_workshop,access_garage_workshop,garage_workshop.model_garage_workshop,base.group_user,1,1,1,1
+garage_workshop.access_service_types,access_service_types,garage_workshop.model_service_types,base.group_user,1,1,1,1

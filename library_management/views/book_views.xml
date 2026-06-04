@@ -21,31 +21,20 @@
         <field name="arch" type="xml">
             <form string="Book">
                 <header>
-                        <button name="action_unavailable" string="Unavailable" type="object" class="oe_highlight"/>
-                        <button name="%(library_management.open_library_management)d" icon="oi-arrow-right"
-                                            type="action" string="Redirect to LM" class="btn btn-primary"/>
-                        <field name="state" widget="statusbar" statusbar_visible="available,unavailable"/>
+                        <field name="state" invisible="1"/>
+                        <button name="action_unavailable" string="Unavailable" type="object" class="oe_highlight" invisible="state == 'unavailable'"/>
+                        <button name="action_available" string="Available" type="object" class="oe_highlight" invisible="state == 'available'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="unavailable,available"/>
                 </header>
                 <sheet>
-                    <div class="oe_button_box" name="button_box">
-                        <button class="oe_stat_button" name="action_open_related_taxes"
-                                type="object" icon="fa-bars">
-                            <div class="o_stat_info">
-                                <span class="o_stat_value">
-                                    <field name="library_count"/>
-                                </span>
-                                <span class="o_stat_text">
-                                    LM
-                                </span>
-                            </div>
-                        </button>
-                    </div>
                     <group>
-                        <field name="name" widget="Badge"/>
+                        <field name="name" required="1"/>
                         <field name="date"/>
                         <field name="serial"/>
                         <field name="text" widget="Badge"/>
                         <field name="author_email"/>
+                        <field name="book_type_id"/>
+                        <field name="shielf_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
             </form>

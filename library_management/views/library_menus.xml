@@ -15,7 +15,7 @@
 
     <menuitem
         id="library_management_main_menu_dashboard_bookmenu"
-        name="Book Menu"
+        name="Booking"
         parent="library_management_main_menu"
         action="action_book_date"
         sequence="2"/>

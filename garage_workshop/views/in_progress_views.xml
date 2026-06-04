@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_in_progress_list" model="ir.ui.view">
+        <field name="name">in.progress.list</field>
+        <field name="model">garage.repair.job</field>
+        <field name="arch" type="xml">
+            <list string="In Progress">
+                <field name="vehicle_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_in_progress_form" model="ir.ui.view">
+        <field name="name">garage.repair.job.form</field>
+        <field name="model">garage.repair.job</field>
+        <field name="arch" type="xml">
+            <form string="In Progress">
+               <header>
+                  <button name="action_confirmed" string="Confirmed" type="object" class="oe_highlight"/>
+                  <button name="action_cancel" string="Cancel" type="object" class="oe_highlight" invisible="state not in ('draft', 'confirmed')" confirm="Are you sure you want to cancel this job?"/>
+                  <button name="action_draft" string="Draft" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                  <button name="action_in_progress" string="in_progress" type="object" class="oe_highlight" invisible="state != 'in_progress'"/>
+                  <button name="action_ready" string="ready" type="object" class="oe_highlight" invisible="state != 'ready'"/>
+                  <button name="action_done" string="done" type="object" class="oe_highlight" invisible="state != 'done'"/>
+                  <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,in_progress,ready,done,cancel" readonly="1"/>
+              </header>
+               <sheet>
+                <div class="oe_button_box" name="button_box">
+                   <button class="oe_stat_button" name="action_open_related_taxes" type=" object" icon="fa-bars">
+                       <div class="o_stat_info">
+                          <span class="o_stat_text">
+                             customer
+                          </span>
+                       </div>
+                    </button>
+                   <button class="oe_stat_button" name="action_vehicle_related" type="object" icon="fa-bars">
+                       <div class="o_stat_info">
+                          <span class="o_stat_text">
+                             vehicle
+                          </span>
+                       </div>
+                   </button>
+                </div>
+                    <group>
+                         <field name="vehicle_id"/>
+                         <field name="partner_id"/>
+                         <field name="mechanic_id"/>
+                         <field name="expected_date"/>
+                         <field name="complaint"/>
+                         <field name="line_count"/>
+                         <field name="lines_pending_count"/>
+                         <field name="priority"/>
+                         <field name="service_types_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+        <record id="garage_repair_job_kanban_view" model="ir.ui.view">
+        <field name="name">garage.repair.job.kanban.view</field>
+        <field name="model">garage.repair.job</field>
+        <field name="arch" type="xml">
+                <kanban>
+                    <templates>
+                        <t t-name="card">
+                            <field name="vehicle_id" class="fw-bold fs-5"/>
+                            <field name="partner_id" class="fw-bold fs-5"/>
+                            <field name="mechanic_id" class="fw-bold fs-5"/>
+                            <field name="expected_date" class="fw-bold fs-5"/>
+                            <field name="complaint" class="fw-bold fs-5"/>
+                            <field name="line_count" class="fw-bold fs-5"/>
+                            <field name="priority" class="fw-bold fs-5"/>
+                            <field name="service_types_id" class="fw-bold fs-5"/>
+                        </t>
+                    </templates>
+                </kanban>
+        </field>
+    </record>
+
+    <record id="action_in_progress" model="ir.actions.act_window">
+        <field name="view_id" ref="view_in_progress_list"/>
+        <field name="name">In Progress</field>
+        <field name="res_model">garage.repair.job</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_open_jobs_list" model="ir.ui.view">
+        <field name="name">open.jobs.list</field>
+        <field name="model">garage.repair.job</field>
+        <field name="arch" type="xml">
+            <list string="Open Jobs">
+                <field name="vehicle_id"/>
+                <field name="partner_id"/>
+            </list>
+        </field>
+    </record>     
+
+    <record id="garage_repair_job_kanban_view" model="ir.ui.view">
+        <field name="name">garage.repair.job.kanban.view</field>
+        <field name="model">garage.repair.job</field>
+        <field name="arch" type="xml">
+                <kanban>
+                    <templates>
+                        <t t-name="card">
+                            <field name="vehicle_id" class="fw-bold fs-5"/>
+                            <field name="partner_id" class="fw-bold fs-5"/>
+                            <field name="mechanic_id" class="fw-bold fs-5"/>
+                            <field name="expected_date" class="fw-bold fs-5"/>
+                            <field name="complaint" class="fw-bold fs-5"/>
+                            <field name="line_count" class="fw-bold fs-5"/>
+                            <field name="priority" class="fw-bold fs-5"/>
+                            <field name="service_types_id" class="fw-bold fs-5"/>
+                        </t>
+                    </templates>
+                </kanban>
+        </field>
+    </record>
+
+    <record id="view_open_jobs_form" model="ir.ui.view">
+        <field name="name">garage.repair.job.form</field>
+        <field name="model">garage.repair.job</field>
+        <field name="arch" type="xml">
+            <form string="Open Jobs">
+                <header>
+                  <button name="action_confirmed" string="Confirmed" type="object" class="oe_highlight"/>
+                  <button name="action_cancel" string="Cancel" type="object" class="oe_highlight" invisible="state not in ('draft', 'confirmed')" confirm="Are you sure you want to cancel this job?"/>
+                  <button name="action_draft" string="Draft" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                  <button name="action_in_progress" string="in_progress" type="object" class="oe_highlight" invisible="state != 'in_progress'"/>
+                  <button name="action_ready" string="ready" type="object" class="oe_highlight" invisible="state != 'ready'"/>
+                  <button name="action_done" string="done" type="object" class="oe_highlight" invisible="state != 'done'"/>
+                  <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,in_progress,ready,done,cancel" readonly="1"/>
+              </header>
+                <sheet>
+                <div class="oe_button_box" name="button_box">
+                   <button class="oe_stat_button" name="action_open_related_taxes" type=" object" icon="fa-bars">
+                       <div class="o_stat_info">
+                          <span class="o_stat_text">
+                             customer
+                          </span>
+                       </div>
+                    </button>
+                   <button class="oe_stat_button" name="action_vehicle_related" type="object" icon="fa-bars">
+                       <div class="o_stat_info">
+                          <span class="o_stat_text">
+                             vehicle
+                          </span>
+                       </div>
+                   </button>
+                </div>
+                    <group>
+                         <field name="vehicle_id"/>
+                         <field name="partner_id"/>
+                         <field name="customer_ids" widget="many2many_tags"/>
+                         <field name="mechanic_id"/>
+                         <field name="expected_date"/>
+                         <field name="complaint"/>
+                         <field name="line_count"/>
+                         <field name="lines_pending_count"/>
+                         <field name="priority"/>
+                         <field name="service_types_id"/>
+                    </group>
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_garage_repair_job_search" model="ir.ui.view">
+        <field name="name">garage.repair.job.search</field>
+        <field name="model">garage.repair.job</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="mechanic_id" invisible="1"/>
+                <field name="partner_id" invisible="1"/>
+                <field name="priority" invisible="1"/>
+                <field name="state" invisible="1"/>
+                <field name="state" invisible="1"/>
+                <field name="state" invisible="1"/>
+                <field name="state" invisible="1"/>
+                <field name="state" invisible="1"/>
+                <field name="state" invisible="1"/>
+
+
+                <separator/>
+                <filter name="mechanic_id" string="My Jobs" domain="[('mechanic_id.user_id', '=', uid)]"/>
+                <separator/>
+                 <filter name="priority" string="Urgent" domain="[('priority', '!=', 'urgent')]"/>
+                 <filter name="state" string="Draft" domain="[('state', '!=', 'draft')]"/>
+                 <filter name="state" string="In Progress" domain="[('state', '!=', 'in_progress')]"/>
+                 <filter name="state" string="Ready(pickup)" domain="[('state', '!=', 'ready')]"/>
+                 <filter name="state" string="Confirmed" domain="[('state', '!=', 'confirmed')]"/>
+                 <filter name="state" string="Done" domain="[('state', '!=', 'done')]"/>
+                 <separator/>
+                 <filter name="state" string="Open Jobs" domain="[('state', '!=', 'open_jobs')]"/>
+
+                  
+    
+                <group>
+                    <filter string="State" name="state" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Mechanic" name="mechnic" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Vehicle" name="vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Customer" name="customer" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Priority" name="priority" context="{'group_by': 
+                    'vehicle_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_open_jobs" model="ir.actions.act_window">
+        <field name="view_id" ref="view_open_jobs_list"/>
+        <field name="name">Open Jobs</field>
+        <field name="res_model">garage.repair.job</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

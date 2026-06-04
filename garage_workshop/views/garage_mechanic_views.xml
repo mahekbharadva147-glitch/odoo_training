@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_garage_mechanic_list" model="ir.ui.view">
+        <field name="name">garage.mechanic.list</field>
+        <field name="model">garage.mechanic</field>
+        <field name="arch" type="xml">
+            <list string="Garage Mechanic">
+                <field name="user_id"/>
+                <field name="service_types_ids"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_garage_mechanic_form" model="ir.ui.view">
+        <field name="name">garage.mechanic.form</field>
+        <field name="model">garage.mechanic</field>
+        <field name="arch" type="xml">
+            <form string="Garage Mechanic">
+              <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_mechanic_related" 
+                            type="object" icon="fa-bars">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Active Jobs
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="user_id"/>
+                        <field name="service_types_ids"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                        <field name="active"/>
+                    </group>
+                    <group string="Service Types">
+                       <field name="service_types_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_garage_mechanic" model="ir.actions.act_window">
+        <field name="name">Garage Mechanic</field>
+        <field name="res_model">garage.mechanic</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

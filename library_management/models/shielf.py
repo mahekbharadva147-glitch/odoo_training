@@ -8,7 +8,7 @@ class Shielf(models.Model):
     name = fields.Char(default="mahi")
     date = fields.Date(string="Incoming Date")
     serial = fields.Integer()
-    text = fields.Text(default="mahi")
+    text = fields.Text()
     author_email  = fields.Char()
     state = fields.Selection(
         selection=[

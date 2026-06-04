@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_garage_vehicle_list" model="ir.ui.view">
+        <field name="name">garage.vehicle.list</field>
+        <field name="model">garage.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Garage Vehicle">
+                <field name="brand"/>
+                <field name="vehicle_id"/>
+                <field name="active"/>
+                <field name="last_repair_date"/>
+                <field name="model_name"/>
+                <field name="owner_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_garage_vehicle_form" model="ir.ui.view">
+        <field name="name">garage.vehicle.form</field>
+        <field name="model">garage.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Garage Vehicle">                    
+                  <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_vehicle_related" 
+                            type="object" icon="fa-bars">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Repair History
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="brand"/>
+                        <field name="vehicle_id"/>
+                        <field name="active"/>
+                        <field name="last_repair_date"/>
+                        <field name="model_name"/>
+                        <field name="owner_id"/>
+                    </group>
+                 </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_garage_vehicle" model="ir.actions.act_window">
+        <field name="name">Garage Vehicle</field>
+        <field name="res_model">garage.vehicle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
